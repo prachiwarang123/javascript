@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body style="background-color: #414141; color:aliceblue;">
+    <h2>Amazing Images</h2>
+    <div>
+        <ul id="images">
+            <li><img width="200px" id="photoshop" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="photoshop"></li>
+            <li><img width="200px" id="river" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt=""></li>
+          <li><img width="200px" id="peacock" src="https://images.unsplash.com/photo-1616576687853-23fa7b163bd4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt=""></li>
+            <li><img width="200px" id="prayer" src="https://images.unsplash.com/photo-1602052550716-0565d1ac879b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt=""></li>
+            <li><a style="color:aliceblue;" href="https://google.com" id="google">Google</a></li>
+        </ul>
+    </div>
+</body>
+<script>
+    document.getElementById('images').addEventListener('click', function(e){
+        console.log("clicked inside the ul");
+    }, false)
+    document.getElementById('photoshop').addEventListener('click', function(e){
+        console.log(" photoshop clicked");
+        e.stopPropagation()
+    }, false)
+
+    document.getElementById('google').addEventListener
+    ('click', function(e){
+        e.defaultPrevented()
+        console.log("google clicked");
+    }, false)
+
+    document.querySelector('#images').addEventListener
+    ('click', function(e){
+        console.log(e.target);
+        
+    })
+</script>
+</html>

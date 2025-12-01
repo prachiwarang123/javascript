@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Background Color Changer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      transition: background-color 0.5s ease;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      
+      cursor: pointer;
+      color: white;
+    }
+
+    #grey { background-color: grey; }
+    #white { background-color: black; color: white; } /* keep visible on white bg */
+    #blue { background-color: blue; }
+    #yellow { background-color: orange; }
+    #purple { background-color: purple; }
+  </style>
+</head>
+<body>
+  <h1>Click a button to change the background color</h1>
+  <div class="button-container">
+    <button id="grey">Grey</button>
+    <button id="white">White</button>
+    <button id="blue">Blue</button>
+    <button id="yellow">Yellow</button>
+    <button id="purple">Purple</button>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('button');
+    const body = document.querySelector('body');
+
+    buttons.forEach(button => {
+      button.addEventListener('click', e => {
+        const color = e.target.id;
+        body.style.backgroundColor = color;
+      });
+    });
+  </script>
+</body>
+</html>
